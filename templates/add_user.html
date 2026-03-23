@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Add User</h2>
+
+<form method="POST">
+
+{% csrf_token %}
+
+<div class="mb-3">
+<label>Username</label>
+<input type="text" name="username" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Email</label>
+<input type="email" name="email" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Password</label>
+<input type="password" name="password" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label class="form-label">Role</label>
+
+<select name="role" id="roleSelect" class="form-control" onchange="toggleDepartment()">
+
+<option value="">Select Role</option>
+<option value="Admin">Admin</option>
+<option value="HOD">HOD</option>
+<option value="Employee">Faculty</option>
+
+</select>
+</div>
+
+<div class="mb-3" id="departmentField" style="display:none;">
+
+<label class="form-label">Department</label>
+
+<input type="text" name="department" class="form-control">
+
+</div>
+
+<button class="btn btn-success">
+Create User
+</button>
+
+</form>
+
+<script>
+
+function toggleDepartment() {
+
+    var role = document.getElementById("roleSelect").value;
+    var deptField = document.getElementById("departmentField");
+
+    if (role === "HOD" || role === "Employee") {
+        deptField.style.display = "block";
+    } else {
+        deptField.style.display = "none";
+    }
+
+}
+
+</script>
+
+{% endblock %}

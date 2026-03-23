@@ -1,0 +1,155 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">HOD Dashboard - {{ department }}</h2>
+
+<!-- HOD DETAILS -->
+
+<div class="card mb-4">
+<div class="card-header bg-dark text-white">
+HOD Details
+</div>
+
+<div class="card-body">
+
+<p><strong>Employee ID:</strong> {{ hod.user.employee_id }}</p>
+
+<p><strong>Name:</strong>
+{{ request.user.username }}
+</p>
+
+<p><strong>Department:</strong> {{ department }}</p>
+
+<p><strong>Designation:</strong>HOD</p>
+
+</div>
+</div>
+
+
+<!-- HOD STATISTICS -->
+
+<div class="card mb-4">
+<div class="card-header bg-dark text-white">
+HOD Work Statistics
+</div>
+
+<div class="card-body">
+
+<div class="row text-center">
+
+<div class="col-md-4">
+<h5>Total Classes</h5>
+<p class="fs-4">{{ total_classes }}</p>
+</div>
+
+<div class="col-md-4">
+<h5>Working Days</h5>
+<p class="fs-4">{{ working_days }}</p>
+</div>
+
+<div class="col-md-4">
+<h5>Working Hours</h5>
+<p class="fs-4">{{ working_hours }}</p>
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<!-- HOD TIMETABLE -->
+
+<div class="card mb-4">
+
+<div class="card-header bg-dark text-white">
+HOD Timetable
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered text-center align-middle">
+
+<thead class="table-dark">
+<tr>
+<th style="width:120px">Day</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th>P4</th>
+<th>P5</th>
+<th>P6</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td><strong>Monday</strong></td>
+<td>{% if timetable.Monday.1 %}✔{% endif %}</td>
+<td>{% if timetable.Monday.2 %}✔{% endif %}</td>
+<td>{% if timetable.Monday.3 %}✔{% endif %}</td>
+<td>{% if timetable.Monday.4 %}✔{% endif %}</td>
+<td>{% if timetable.Monday.5 %}✔{% endif %}</td>
+<td>{% if timetable.Monday.6 %}✔{% endif %}</td>
+</tr>
+
+<tr>
+<td><strong>Tuesday</strong></td>
+<td>{% if timetable.Tuesday.1 %}✔{% endif %}</td>
+<td>{% if timetable.Tuesday.2 %}✔{% endif %}</td>
+<td>{% if timetable.Tuesday.3 %}✔{% endif %}</td>
+<td>{% if timetable.Tuesday.4 %}✔{% endif %}</td>
+<td>{% if timetable.Tuesday.5 %}✔{% endif %}</td>
+<td>{% if timetable.Tuesday.6 %}✔{% endif %}</td>
+</tr>
+
+<tr>
+<td><strong>Wednesday</strong></td>
+<td>{% if timetable.Wednesday.1 %}✔{% endif %}</td>
+<td>{% if timetable.Wednesday.2 %}✔{% endif %}</td>
+<td>{% if timetable.Wednesday.3 %}✔{% endif %}</td>
+<td>{% if timetable.Wednesday.4 %}✔{% endif %}</td>
+<td>{% if timetable.Wednesday.5 %}✔{% endif %}</td>
+<td>{% if timetable.Wednesday.6 %}✔{% endif %}</td>
+</tr>
+
+<tr>
+<td><strong>Thursday</strong></td>
+<td>{% if timetable.Thursday.1 %}✔{% endif %}</td>
+<td>{% if timetable.Thursday.2 %}✔{% endif %}</td>
+<td>{% if timetable.Thursday.3 %}✔{% endif %}</td>
+<td>{% if timetable.Thursday.4 %}✔{% endif %}</td>
+<td>{% if timetable.Thursday.5 %}✔{% endif %}</td>
+<td>{% if timetable.Thursday.6 %}✔{% endif %}</td>
+</tr>
+
+<tr>
+<td><strong>Friday</strong></td>
+<td>{% if timetable.Friday.1 %}✔{% endif %}</td>
+<td>{% if timetable.Friday.2 %}✔{% endif %}</td>
+<td>{% if timetable.Friday.3 %}✔{% endif %}</td>
+<td>{% if timetable.Friday.4 %}✔{% endif %}</td>
+<td>{% if timetable.Friday.5 %}✔{% endif %}</td>
+<td>{% if timetable.Friday.6 %}✔{% endif %}</td>
+</tr>
+
+<tr>
+<td><strong>Saturday</strong></td>
+<td>{% if timetable.Saturday.1 %}✔{% endif %}</td>
+<td>{% if timetable.Saturday.2 %}✔{% endif %}</td>
+<td>{% if timetable.Saturday.3 %}✔{% endif %}</td>
+<td>{% if timetable.Saturday.4 %}✔{% endif %}</td>
+<td>{% if timetable.Saturday.5 %}✔{% endif %}</td>
+<td>{% if timetable.Saturday.6 %}✔{% endif %}</td>
+</tr>
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+{% endblock %}

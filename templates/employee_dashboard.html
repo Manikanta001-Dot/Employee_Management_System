@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3 class="mb-4">Employee Dashboard</h3>
+
+<!-- EMPLOYEE DETAILS -->
+
+<div class="card shadow-sm mb-4">
+<div class="card-header bg-dark text-white">
+Employee Details
+</div>
+
+<div class="card-body">
+
+<p><strong>Employee ID:</strong> {{ request.user.employee_id }}</p>
+
+<p><strong>Name:</strong> {{ request.user.username }}</p>
+
+<p><strong>Department:</strong> {{ profile.department }}</p>
+
+<p><strong>Designation:</strong> {{ profile.designation }}</p>
+
+</div>
+</div>
+
+<!-- EMPLOYEE WORK STATS -->
+
+<div class="card shadow-sm mt-4">
+
+<div class="card-header bg-dark text-white">
+Employee Work Statistics
+</div>
+
+<div class="card-body">
+
+<div class="row text-center">
+
+<div class="col-md-4">
+<h4>Total Classes</h4>
+<p class="fs-4">{{ total_classes }}</p>
+</div>
+
+<div class="col-md-4">
+<h4>Working Hours</h4>
+<p class="fs-4">{{ working_hours }}</p>
+</div>
+
+<div class="col-md-4">
+<h4>Working Days</h4>
+<p class="fs-4">{{ working_days }}</p>
+</div>
+
+</div>
+
+</div>
+</div>
+
+{% endblock %}
+

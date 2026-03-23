@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h3>System Activity Logs</h3>
+
+<table class="table table-striped">
+
+<thead>
+<tr>
+<th>User</th>
+<th>Action</th>
+<th>IP Address</th>
+<th>Time</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% if logs %}
+
+{% for log in logs %}
+
+<tr>
+<td>{{ log.user.employee_id }}</td>
+<td>{{ log.action }}</td>
+<td>{{ log.ip_address }}</td>
+<td>{{ log.timestamp }}</td>
+</tr>
+
+{% endfor %}
+
+{% else %}
+
+<tr>
+<td colspan="3" class="text-center text-muted">
+No activity recorded yet
+</td>
+</tr>
+
+{% endif %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

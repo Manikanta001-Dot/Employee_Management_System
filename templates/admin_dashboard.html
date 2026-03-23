@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+<h3 class="mb-4">Admin Dashboard</h3>
+
+<div class="row g-4">
+
+<!-- TOTAL HODS -->
+
+<div class="row g-4">
+
+<div class="col-md-6">
+<div class="card text-center h-100">
+<div class="card-body">
+<h5>👨‍💼 Total HODs</h5>
+<h2>{{ total_hods }}</h2>
+</div>
+</div>
+</div>
+
+<div class="col-md-6">
+<div class="card text-center h-100">
+<div class="card-body">
+<h5>👩‍🏫 Employee Profiles</h5>
+<h2>{{ employee_profiles }}</h2>
+</div>
+</div>
+</div>
+
+
+<div class="card mb-4">
+
+<div class="card-header bg-dark text-white">
+Department Distribution
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered table-hover align-middle">
+
+<thead class="table-dark">
+<tr>
+<th style="width:70%">Department</th>
+<th class="text-center" style="width:30%">Total Employees</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for dept in department_stats %}
+<tr>
+<td>{{ dept.department__name }}</td>
+<td class="text-center">{{ dept.total }}</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="2" class="text-center">No data available</td>
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+
+<div class="card mb-4">
+
+<div class="card-header bg-dark text-white">
+Faculty Workload
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<thead class="table-dark">
+<tr>
+<th style="width:70%">Employee</th>
+<th class="text-center" style="width:30%">Classes</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for faculty in faculty_workload %}
+<tr>
+<td>{{ faculty.employee__user__employee_id }}</td>
+<td class="text-center">{{ faculty.total_classes }}</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="2" class="text-center">No data available</td>
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+<div class="card mb-4">
+
+<div class="card-header bg-dark text-white">
+Classes Per Day
+</div>
+
+<div class="card-body">
+
+<table class="table table-bordered table-hover align-middle">
+
+<thead class="table-dark">
+<tr>
+<th style="width:70%">Day</th>
+<th class="text-center" style="width:30%">Total Classes</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for day in schedule_density %}
+<tr>
+<td>{{ day.day_of_week }}</td>
+<td class="text-center">{{ day.total }}</td>
+</tr>
+{% empty %}
+<tr>
+<td colspan="2" class="text-center">No data available</td>
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+{% endblock %}

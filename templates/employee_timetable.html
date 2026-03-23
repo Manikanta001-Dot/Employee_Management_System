@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">My Timetable</h2>
+
+<div class="card shadow-sm">
+<div class="card-body">
+
+<table class="table table-bordered text-center">
+
+<thead class="table-dark">
+<tr>
+<th>Day</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th>P4</th>
+<th>P5</th>
+<th>P6</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for row in matrix %}
+
+<tr>
+
+<td><strong>{{ row.day }}</strong></td>
+
+{% for slot in row.periods %}
+
+<td>
+{% if slot %}
+<span style="color:#6b46c1;font-size:18px;">✔</span>
+{% endif %}
+</td>
+{% endfor %}
+
+</tr>
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+{% endblock %}

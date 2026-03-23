@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Mark Attendance</h2>
+
+<form method="GET">
+    <input type="date" name="date" value="{{ selected_date|date:'Y-m-d' }}">
+    <button type="submit">Load</button>
+</form>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <table border="1">
+        <tr>
+            <th>Employee</th>
+            <th>Period</th>
+            <th>Status</th>
+        </tr>
+
+        {% for item in schedule_data %}
+<tr>
+    <td>{{ item.schedule.employee.user.employee_id }}</td>
+    <td>P{{ item.schedule.period.period_number }}</td>
+    <td>
+        <select name="schedule_{{ item.schedule.id }}">
+            <option value="Present"
+                {% if item.status == "Present" %}selected{% endif %}>
+                Present
+            </option>
+            <option value="Absent"
+                {% if item.status == "Absent" %}selected{% endif %}>
+                Absent
+            </option>
+            <option value="Leave"
+                {% if item.status == "Leave" %}selected{% endif %}>
+                Leave
+            </option>
+        </select>
+    </td>
+</tr>
+{% endfor %}
+
+    </table>
+
+    <button type="submit">Save Attendance</button>
+
+</form>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Department Overview - {{ department }}</h2>
+
+<div class="card shadow-sm">
+
+<div class="card-body">
+
+<table class="table table-bordered">
+
+<thead class="table-dark">
+<tr>
+<th>Employee ID</th>
+<th>Name</th>
+<th>Designation</th>
+<th>Total Classes</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% if faculty %}
+
+{% for member in faculty %}
+<tr>
+<td>{{ member.user.employee_id }}</td>
+<td>{{ member.user.username }}</td>
+<td>{{ member.designation }}</td>
+<td>{{ member.total_classes }}</td>
+</tr>
+{% endfor %}
+
+{% else %}
+
+<tr>
+<td colspan="4">No faculty found</td>
+</tr>
+
+{% endif %}
+
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+{% endblock %}
